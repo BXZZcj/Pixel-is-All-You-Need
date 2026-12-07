@@ -47,7 +47,10 @@ python -m pixel_models.draw_tasks train --task tracesum:7:detour --arm video --s
   --chg-weight 30 --init $SEC6/trace_video/ckpt.pt --out $OUT/tracesum_start
 python -m pixel_models.draw_tasks train --task countpaint:tallysel:detour --arm video --size $SIZE --seed $SEED --steps 40000 --decay-from 20000 \
   --chg-weight 30 --out $OUT/countpaint_start
-if [ $SIZE = S ]; then   # 33M: from the Count Then Paint model; 130M: from scratch
+# Compute Then Paint start: 33M does not learn the task from scratch (it stays at chance), so it starts from the
+# Count Then Paint model and, like the other initialized runs, cools down from 36k. 130M learns it from scratch and
+# follows the from-scratch Count Then Paint recipe (cool-down from 20k). Within each size, all four arms share this start.
+if [ $SIZE = S ]; then
   python -m pixel_models.draw_tasks train --task countpaint:arithcheck:sel:detour --arm video --size $SIZE --seed $SEED --steps 40000 \
     --decay-from 36000 --chg-weight 30 --init $SEC6/countpaint_video/ckpt.pt --out $OUT/computepaint_start
 else

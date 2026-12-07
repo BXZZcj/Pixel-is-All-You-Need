@@ -66,6 +66,12 @@ class DrawTasks(unittest.TestCase):
 
 
 class Mazes(unittest.TestCase):
+    def test_cli_runs(self):
+        import subprocess
+        root = Path(__file__).resolve().parents[1]
+        p = subprocess.run([sys.executable, "-m", "pixel_models.maze_tasks", "--help"], cwd=root, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+
     def test_true_frames_solve(self):
         for spec in ("maze:5", "maze:5:sum", "maze:5:sum:detour"):
             task = W.Task(spec, 192)

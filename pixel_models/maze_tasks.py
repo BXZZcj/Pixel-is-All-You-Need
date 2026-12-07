@@ -290,10 +290,6 @@ class Task:
         return {k: [f(random.Random(f"world-{self.test_spec}-{k}-{i}")) for i in range(n)] for k, f in self.sets.items()}
 
 
-if __name__ == "__main__":
-    main()
-
-
 def main() -> None:
     """renders test scenes of every maze spec and checks that the true final frames score as solved"""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

@@ -250,7 +250,7 @@ def main_train(a) -> None:
                 sl = slice(j, j + a.minibatch * 4)
                 loss = flow_loss(c[sl], y[sl], c0[sl])
                 opt.zero_grad(set_to_none=True); loss.backward(); torch.nn.utils.clip_grad_norm_(policy.parameters(), 1.0); opt.step()
-            stats = {"loss": round(float(loss), 6)}
+            stats = {"loss": round(float(loss.detach()), 6)}
         else:   # rft
             scg = [sc for sc in scs for _ in range(a.group)]
             starts = [render(task, sc, geo, 0) for sc in scs]

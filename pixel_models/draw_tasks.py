@@ -785,7 +785,7 @@ def train_main(a) -> None:
                     pe.mul_(a.ema).add_(pm.detach(), alpha=1 - a.ema)
         step += 1
         if step % 200 == 0 and rank == 0:
-            print(json.dumps({"step": step, "loss": round(float(loss), 6), "sec_per_step": round((time.time() - t0) / (step - s0), 4)}), flush=True)
+            print(json.dumps({"step": step, "loss": round(float(loss.detach()), 6), "sec_per_step": round((time.time() - t0) / (step - s0), 4)}), flush=True)
         if (step % a.save_every == 0 or step == a.steps) and rank == 0:
             torch.save({"model": model.state_dict(), "ema": ema.state_dict(), "opt": opt.state_dict(), "step": step}, str(ck) + ".tmp")
             os.replace(str(ck) + ".tmp", ck)

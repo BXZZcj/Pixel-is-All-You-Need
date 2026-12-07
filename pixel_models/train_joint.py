@@ -355,7 +355,7 @@ def main_train(a) -> None:
         step += 1
         if rank == 0 and step % 200 == 0:
             by = {f.tag: round(float(per_ex.detach()[tid == i].float().mean()), 6) for i, f in enumerate(fams)}
-            print(json.dumps({"step": step, "loss": round(float(loss), 6), "lr": lr, "sec_per_step": round((time.time() - t0) / (step - s0), 4), "by_task": by}), flush=True)
+            print(json.dumps({"step": step, "loss": round(float(loss.detach()), 6), "lr": lr, "sec_per_step": round((time.time() - t0) / (step - s0), 4), "by_task": by}), flush=True)
         if rank == 0 and a.snap_every and step % a.snap_every == 0:
             (a.out / "snaps").mkdir(exist_ok=True)
             torch.save({k: v.to(torch.bfloat16) for k, v in ema.state_dict().items()}, a.out / "snaps" / f"ema_{step:06d}.pt")
